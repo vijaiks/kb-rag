@@ -106,6 +106,8 @@ uv run python -m agents.loop "Compare HARQ in LTE and NR, verify it, and save a 
 An orchestrator agent searches the KB, a critic agent checks every cited claim against
 the retrieved chunks, and actions (like saving a note) wait for your explicit `y`.
 
+![Agent mode in the terminal: two knowledge base searches, a critic check, then a cited comparison of HARQ in LTE and NR](docs/images/agent-mode.png)
+
 **Claude desktop assistant (MCP):** register `mcp_server/server.py` in the Claude
 desktop app's `claude_desktop_config.json`:
 

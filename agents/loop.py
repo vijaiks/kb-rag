@@ -81,6 +81,7 @@ only when the human asked for a note or the answer is clearly worth keeping. Be 
 CRITIC_SYSTEM = """You are a strict verifier. You get an ANSWER with [S#] citation tags and the SOURCES.
 Check every factual claim: is it supported by the chunk it cites? Reply as JSON only:
 {"verdict": "ack" | "rework", "unsupported_claims": ["..."], "notes": "..."}
+Keep notes to one or two sentences; do not walk through the claims that are supported.
 'ack' only if every claim is supported. Citing the wrong source counts as unsupported."""
 
 
@@ -123,7 +124,7 @@ class Session:
             f"[S{i}] {c['file_path']}\n{c['text'][:1200]}" for i, c in enumerate(self.sources, 1)
         )
         console.print("[dim]critic checking the draft...[/dim]")
-        return self.llm.complete(CRITIC_SYSTEM, f"ANSWER:\n{answer}\n\nSOURCES:\n{src}", max_tokens=800)
+        return self.llm.complete(CRITIC_SYSTEM, f"ANSWER:\n{answer}\n\nSOURCES:\n{src}", max_tokens=2000)
 
     def ask_human(self, question: str) -> str:
         console.print(f"\n[bold yellow]Agent asks:[/bold yellow] {question}")
